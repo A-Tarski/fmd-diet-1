@@ -64,27 +64,63 @@
             padding: 0;
         }
         li {
-            margin-bottom: 12px;
+            margin-bottom: 25px;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+            background-color: #fafafa;
+            transition: all 0.3s ease;
             display: flex;
             justify-content: space-between;
-            align-items: center;
-            padding: 8px;
-            border-radius: 6px;
-            transition: background-color 0.3s ease;
+            align-items: flex-start;
         }
         .meal {
             flex-grow: 1;
             margin-right: 15px;
         }
+        .meal strong {
+            display: block;
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            color: #2e7d32;
+        }
+        .meal-items {
+            margin-left: 0;
+            line-height: 1.5;
+        }
+        .meal-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 2px 0;
+            font-size: 0.95em;
+        }
+        .item-name {
+            flex-grow: 1;
+        }
+        .item-kcal {
+            color: #666;
+            font-size: 0.9em;
+            margin-left: 10px;
+            white-space: nowrap;
+        }
+        .grain-highlight {
+            background-color: #fff9c4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
         .badge {
             background-color: #e0f2f1;
             color: #00796b;
-            padding: 4px 10px;
+            padding: 6px 12px;
             border-radius: 12px;
-            font-size: 0.9em;
+            font-size: 0.95em;
             font-weight: 600;
             white-space: nowrap;
+            transition: all 0.3s ease;
             flex-shrink: 0;
+            align-self: flex-start;
+            margin-left: 15px;
         }
         .notes {
             font-size: 0.9em;
@@ -171,68 +207,333 @@
         <!-- МЕНЮ МУЖЧИНА -->
         <div id="man" class="menu-plan active">
             <h2>Мужчина 87 кг, 33 года</h2>
-            <p class="notes">Гречка максимум 1 раз в день. Масло - extra virgin оливковое. Вода 2-3 литра в день. Питание: завтрак 11:00-12:00, обед 17:00, ужин 22:00.</p>
+            <p class="notes">⚠️ <strong>Овощи - вес СЫРЫХ (до запекания). Крупы - вес СУХОЙ = вес ГОТОВОЙ указаны оба!</strong> Гречка максимум 1 раз в день. Масло - extra virgin оливковое. Вода 2-3 литра в день. Питание: завтрак 11:00-12:00, обед 17:00, ужин 22:00.</p>
 
             <div class="day" id="day-man-1">
                 <h3>День 1 (~1180 ккал)</h3>
                 <ul>
-                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Овсянка 50г (сухая) на воде + голубика 100г + миндаль 20г + семена чиа 10г.</span> <span class="badge">~412 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Гречка 50г (сухая) + брокколи запеч. 150г + кабачок 120г + перец болг. 100г + оливки 30г + оливковое масло 12мл + базилик.</span> <span class="badge">~411 ккал</span></li>
-                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Баклажан запеч. 150г + помидоры 100г + кабачок 80г + листовой салат 60г + авокадо 50г + макадамия 15г + оливковое масло 10мл.</span> <span class="badge">~354 ккал</span></li>
+                    <li data-time="11:00">
+                        <div class="meal">
+                            <strong>11:00 Завтрак</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• <span class="grain-highlight">Овсянка 50г сухой = ~125г готовой</span></span> <span class="item-kcal">190 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Голубика 100г</span> <span class="item-kcal">57 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Миндаль 20г</span> <span class="item-kcal">116 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Семена чиа 10г</span> <span class="item-kcal">49 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~412 ккал</span>
+                    </li>
+                    <li data-time="17:00">
+                        <div class="meal">
+                            <strong>17:00 Обед</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• <span class="grain-highlight">Гречка 50г сухой = ~130г готовой</span></span> <span class="item-kcal">165 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Брокколи 150г (сырой, запечь 25 мин)</span> <span class="item-kcal">51 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Свекла 100г (сырая, запечь 40 мин)</span> <span class="item-kcal">43 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Перец болгарский 80г (сырой, запечь)</span> <span class="item-kcal">22 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливки 30г</span> <span class="item-kcal">41 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 12мл</span> <span class="item-kcal">106 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Базилик свежий</span> <span class="item-kcal">2 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~430 ккал</span>
+                    </li>
+                    <li data-time="22:00">
+                        <div class="meal">
+                            <strong>22:00 Ужин</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Баклажан 130г (сырой, запечь 30 мин)</span> <span class="item-kcal">33 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры 100г (сырые, запечь)</span> <span class="item-kcal">18 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Листовой салат 60г (свежий)</span> <span class="item-kcal">9 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Авокадо 60г (свежий)</span> <span class="item-kcal">96 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Кедровые орешки 10г</span> <span class="item-kcal">67 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Рисовые хлебцы 2 шт</span> <span class="item-kcal">70 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 10мл</span> <span class="item-kcal">88 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~381 ккал</span>
+                    </li>
                 </ul>
             </div>
 
             <div class="day" id="day-man-2">
                 <h3>День 2 (~880 ккал)</h3>
                 <ul>
-                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Овсянка 45г на воде + помидоры черри запеч. 100г + шпинат свежий 60г + миндаль 15г + оливковое масло 8мл.</span> <span class="badge">~361 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Цветная капуста запеч. 200г + морковь 100г + помидоры 100г + оливки 30г + оливковое масло 12мл + петрушка.</span> <span class="badge">~261 ккал</span></li>
-                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Листовой салат 100г + огурец 100г + авокадо 70г + макадамия 10г + оливковое масло 8мл.</span> <span class="badge">~285 ккал</span></li>
+                    <li data-time="11:00">
+                        <div class="meal">
+                            <strong>11:00 Завтрак</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• <span class="grain-highlight">Овсянка 45г сухой = ~110г готовой</span></span> <span class="item-kcal">171 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры черри 100г (сырые, запечь 10 мин)</span> <span class="item-kcal">18 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Шпинат 60г (свежий)</span> <span class="item-kcal">14 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Кедровые орешки 10г</span> <span class="item-kcal">67 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 8мл</span> <span class="item-kcal">71 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~341 ккал</span>
+                    </li>
+                    <li data-time="17:00">
+                        <div class="meal">
+                            <strong>17:00 Обед</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Цветная капуста 180г (сырая, запечь 25 мин)</span> <span class="item-kcal">45 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Свекла 120г (сырая, запечь 40 мин)</span> <span class="item-kcal">52 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры 80г (добавить к готовым)</span> <span class="item-kcal">14 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливки 30г</span> <span class="item-kcal">41 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 12мл</span> <span class="item-kcal">106 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Петрушка свежая</span> <span class="item-kcal">4 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~262 ккал</span>
+                    </li>
+                    <li data-time="22:00">
+                        <div class="meal">
+                            <strong>22:00 Ужин</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Листовой салат 100г</span> <span class="item-kcal">15 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Огурец 100г</span> <span class="item-kcal">15 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Авокадо 70г</span> <span class="item-kcal">112 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Рисовые хлебцы 2 шт</span> <span class="item-kcal">70 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 8мл</span> <span class="item-kcal">71 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~283 ккал</span>
+                    </li>
                 </ul>
             </div>
 
             <div class="day" id="day-man-3">
                 <h3>День 3 (~850 ккал)</h3>
                 <ul>
-                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Гречка 50г + шампиньоны запеч. 100г + лук 50г + миндаль 12г + оливковое масло 8мл.</span> <span class="badge">~347 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Баклажан запеч. 150г + кабачок 120г + перец болг. 100г + помидоры 100г + авокадо свежий 60г + оливковое масло 12мл + базилик.</span> <span class="badge">~306 ккал</span></li>
-                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Руккола 80г + огурец 80г + помидоры черри 60г + макадамия 12г + оливковое масло 8мл.</span> <span class="badge">~200 ккал</span></li>
+                    <li data-time="11:00">
+                        <div class="meal">
+                            <strong>11:00 Завтрак</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• <span class="grain-highlight">Гречка 50г сухой = ~130г готовой</span></span> <span class="item-kcal">165 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Шампиньоны 100г (сырые, запечь 20 мин)</span> <span class="item-kcal">22 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Лук репчатый 50г (сырой, запечь 20 мин)</span> <span class="item-kcal">20 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Кедровые орешки 12г</span> <span class="item-kcal">81 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 8мл</span> <span class="item-kcal">71 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~359 ккал</span>
+                    </li>
+                    <li data-time="17:00">
+                        <div class="meal">
+                            <strong>17:00 Обед</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Баклажан 130г (сырой, запечь 30 мин)</span> <span class="item-kcal">33 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Кабачок 100г (сырой, запечь 30 мин)</span> <span class="item-kcal">16 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Свекла 80г (сырая, запечь 40 мин)</span> <span class="item-kcal">34 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры 100г (сырые, запечь 30 мин)</span> <span class="item-kcal">18 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Авокадо 60г (свежий, добавить к готовым)</span> <span class="item-kcal">96 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 12мл</span> <span class="item-kcal">106 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Базилик свежий</span> <span class="item-kcal">2 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~305 ккал</span>
+                    </li>
+                    <li data-time="22:00">
+                        <div class="meal">
+                            <strong>22:00 Ужин</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Руккола 80г</span> <span class="item-kcal">20 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Огурец 80г</span> <span class="item-kcal">12 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры черри 60г</span> <span class="item-kcal">11 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Макадамия 10г</span> <span class="item-kcal">72 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Рисовые хлебцы 1 шт</span> <span class="item-kcal">35 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 8мл</span> <span class="item-kcal">71 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~221 ккал</span>
+                    </li>
                 </ul>
             </div>
 
             <div class="day" id="day-man-4">
                 <h3>День 4 (повтор Дня 2) (~880 ккал)</h3>
                 <ul>
-                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Овсянка 45г на воде + помидоры черри запеч. 100г + шпинат свежий 60г + миндаль 15г + оливковое масло 8мл.</span> <span class="badge">~361 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Цветная капуста запеч. 200г + морковь 100г + помидоры 100г + оливки 30г + оливковое масло 12мл + петрушка.</span> <span class="badge">~261 ккал</span></li>
-                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Листовой салат 100г + огурец 100г + авокадо 70г + макадамия 10г + оливковое масло 8мл.</span> <span class="badge">~285 ккал</span></li>
+                    <li data-time="11:00">
+                        <div class="meal">
+                            <strong>11:00 Завтрак</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• <span class="grain-highlight">Овсянка 45г сухой = ~110г готовой</span></span> <span class="item-kcal">171 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры черри 100г (сырые, запечь 10 мин)</span> <span class="item-kcal">18 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Шпинат 60г (свежий)</span> <span class="item-kcal">14 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Кедровые орешки 10г</span> <span class="item-kcal">67 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 8мл</span> <span class="item-kcal">71 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~341 ккал</span>
+                    </li>
+                    <li data-time="17:00">
+                        <div class="meal">
+                            <strong>17:00 Обед</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Цветная капуста 180г (сырая, запечь 25 мин)</span> <span class="item-kcal">45 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Свекла 120г (сырая, запечь 40 мин)</span> <span class="item-kcal">52 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры 80г (добавить к готовым)</span> <span class="item-kcal">14 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливки 30г</span> <span class="item-kcal">41 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 12мл</span> <span class="item-kcal">106 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Петрушка свежая</span> <span class="item-kcal">4 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~262 ккал</span>
+                    </li>
+                    <li data-time="22:00">
+                        <div class="meal">
+                            <strong>22:00 Ужин</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Листовой салат 100г</span> <span class="item-kcal">15 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Огурец 100г</span> <span class="item-kcal">15 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Авокадо 70г</span> <span class="item-kcal">112 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Рисовые хлебцы 2 шт</span> <span class="item-kcal">70 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 8мл</span> <span class="item-kcal">71 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~283 ккал</span>
+                    </li>
                 </ul>
             </div>
 
             <div class="day" id="day-man-5">
                 <h3>День 5 (повтор Дня 1) (~1180 ккал)</h3>
                 <ul>
-                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Овсянка 50г + голубика 100г + миндаль 20г + семена чиа 10г.</span> <span class="badge">~412 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Гречка 50г + брокколи запеч. 150г + кабачок 120г + перец болг. 100г + оливки 30г + оливковое масло 12мл + базилик.</span> <span class="badge">~411 ккал</span></li>
-                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Баклажан запеч. 150г + помидоры 100г + кабачок 80г + салат 60г + авокадо 50г + макадамия 15г + оливковое масло 10мл.</span> <span class="badge">~354 ккал</span></li>
+                    <li data-time="11:00">
+                        <div class="meal">
+                            <strong>11:00 Завтрак</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• <span class="grain-highlight">Овсянка 50г сухой = ~125г готовой</span></span> <span class="item-kcal">190 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Голубика 100г</span> <span class="item-kcal">57 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Миндаль 20г</span> <span class="item-kcal">116 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Семена чиа 10г</span> <span class="item-kcal">49 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~412 ккал</span>
+                    </li>
+                    <li data-time="17:00">
+                        <div class="meal">
+                            <strong>17:00 Обед</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• <span class="grain-highlight">Гречка 50г сухой = ~130г готовой</span></span> <span class="item-kcal">165 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Брокколи 150г (сырой, запечь 25 мин)</span> <span class="item-kcal">51 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Свекла 100г (сырая, запечь 40 мин)</span> <span class="item-kcal">43 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Перец болгарский 80г (сырой, запечь)</span> <span class="item-kcal">22 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливки 30г</span> <span class="item-kcal">41 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 12мл</span> <span class="item-kcal">106 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Базилик свежий</span> <span class="item-kcal">2 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~430 ккал</span>
+                    </li>
+                    <li data-time="22:00">
+                        <div class="meal">
+                            <strong>22:00 Ужин</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Баклажан 130г (сырой, запечь 30 мин)</span> <span class="item-kcal">33 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры 100г (сырые, запечь)</span> <span class="item-kcal">18 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Листовой салат 60г (свежий)</span> <span class="item-kcal">9 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Авокадо 60г (свежий)</span> <span class="item-kcal">96 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Кедровые орешки 10г</span> <span class="item-kcal">67 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Рисовые хлебцы 2 шт</span> <span class="item-kcal">70 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 10мл</span> <span class="item-kcal">88 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~381 ккал</span>
+                    </li>
                 </ul>
             </div>
 
             <div class="day" id="day-man-6">
                 <h3>День 6 — ВЫХОД (~1400 ккал)</h3>
                 <ul>
-                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Омлет из 3 яиц + помидоры черри 80г + шпинат 50г + перец болг. 60г запечь в духовке + миндаль 15г.</span> <span class="badge">~415 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Стейк форели 150г + гречка 50г + брокколи 120г + кабачок 100г запечь 180°C 20-25 мин + оливковое масло 10мл + лимон.</span> <span class="badge">~548 ккал</span></li>
-                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Чечевица красная 40г (сухая) + листовой салат 80г + огурец 80г + помидоры черри 60г + авокадо 60г + оливковое масло 10мл.</span> <span class="badge">~355 ккал</span></li>
+                    <li data-time="11:00">
+                        <div class="meal">
+                            <strong>11:00 Завтрак</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Яйца 3 шт (омлет)</span> <span class="item-kcal">215 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры черри 80г (запечь с овощами)</span> <span class="item-kcal">14 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Шпинат 50г (запечь с овощами)</span> <span class="item-kcal">12 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Перец болгарский 60г (запечь с овощами)</span> <span class="item-kcal">16 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Кедровые орешки 10г</span> <span class="item-kcal">67 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Рисовые хлебцы 2 шт</span> <span class="item-kcal">70 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~394 ккал</span>
+                    </li>
+                    <li data-time="17:00">
+                        <div class="meal">
+                            <strong>17:00 Обед</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Стейк форели 150г (сырой, запечь 20-25 мин 180°C)</span> <span class="item-kcal">232 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• <span class="grain-highlight">Гречка 50г сухой = ~130г готовой</span></span> <span class="item-kcal">165 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Свекла 100г (запечь с рыбой 40 мин)</span> <span class="item-kcal">43 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Кабачок 100г (запечь с рыбой)</span> <span class="item-kcal">16 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 10мл</span> <span class="item-kcal">88 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Лимон для рыбы</span> <span class="item-kcal">6 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~550 ккал</span>
+                    </li>
+                    <li data-time="22:00">
+                        <div class="meal">
+                            <strong>22:00 Ужин</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• <span class="grain-highlight">Чечевица 40г сухой = ~100г готовой</span></span> <span class="item-kcal">136 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Листовой салат 80г</span> <span class="item-kcal">12 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Огурец 80г</span> <span class="item-kcal">12 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры черри 60г</span> <span class="item-kcal">11 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Авокадо 60г</span> <span class="item-kcal">96 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 10мл</span> <span class="item-kcal">88 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~355 ккал</span>
+                    </li>
                 </ul>
             </div>
 
             <div class="day" id="day-man-7">
                 <h3>День 7 — ВЫХОД (~1600 ккал)</h3>
                 <ul>
-                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Творог безлактозный 150г + голубика/малина 100г + миндаль 20г + семена чиа 10г. (Можно обычный творог или йогурт)</span> <span class="badge">~403 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Бедро индейки без кости 180г + гречка 50г + баклажан 100г + перец болг. 80г + помидоры 80г запечь 180°C 35-40 мин + оливковое масло 10мл.</span> <span class="badge">~566 ккал</span></li>
-                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Сибас филе 150г запечь 15-20 мин + чечевица красная 50г с кокосовым молоком 100мл + шпинат 60г + помидоры черри 60г.</span> <span class="badge">~654 ккал</span></li>
+                    <li data-time="11:00">
+                        <div class="meal">
+                            <strong>11:00 Завтрак</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Творог безлактозный 150г (можно обычный)</span> <span class="item-kcal">181 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Голубика/малина 100г</span> <span class="item-kcal">57 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Миндаль 20г</span> <span class="item-kcal">116 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Семена чиа 10г</span> <span class="item-kcal">49 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~403 ккал</span>
+                    </li>
+                    <li data-time="17:00">
+                        <div class="meal">
+                            <strong>17:00 Обед</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Бедро индейки 180г (без кости, сырое, запечь 35-40 мин 180°C)</span> <span class="item-kcal">252 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• <span class="grain-highlight">Гречка 50г сухой = ~130г готовой</span></span> <span class="item-kcal">165 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Баклажан 100г (запечь с индейкой)</span> <span class="item-kcal">25 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Перец болгарский 80г (запечь с индейкой)</span> <span class="item-kcal">22 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры 80г (запечь с индейкой)</span> <span class="item-kcal">14 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 10мл</span> <span class="item-kcal">88 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~566 ккал</span>
+                    </li>
+                    <li data-time="22:00">
+                        <div class="meal">
+                            <strong>22:00 Ужин</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Сибас филе 150г (запечь 15-20 мин 180°C)</span> <span class="item-kcal">158 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• <span class="grain-highlight">Чечевица 50г сухой = ~125г готовой с кокосовым молоком 100мл</span></span> <span class="item-kcal">400 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Шпинат 60г</span> <span class="item-kcal">14 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры черри 60г</span> <span class="item-kcal">11 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~583 ккал</span>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -240,68 +541,332 @@
         <!-- МЕНЮ ЖЕНЩИНА -->
         <div id="woman" class="menu-plan">
             <h2>Женщина 62 кг, 32 года</h2>
-            <p class="notes">Гречка максимум 1 раз в день. Масло - extra virgin оливковое. Вода 2-3 литра в день. Питание: завтрак 11:00-12:00, обед 17:00, ужин 22:00.</p>
+            <p class="notes">⚠️ <strong>Овощи - вес СЫРЫХ (до запекания). Крупы - вес СУХОЙ = вес ГОТОВОЙ указаны оба!</strong> Гречка максимум 1 раз в день. Масло - extra virgin оливковое. Вода 2-3 литра в день. Питание: завтрак 11:00-12:00, обед 17:00, ужин 22:00.</p>
 
             <div class="day" id="day-woman-1">
                 <h3>День 1 (~1040 ккал)</h3>
                 <ul>
-                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Овсянка 40г (сухая) на воде + голубика 80г + миндаль 15г + семена чиа 8г.</span> <span class="badge">~324 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Гречка 40г + брокколи запеч. 120г + кабачок 100г + перец болг. 80г + оливки 25г + оливковое масло 10мл + базилик.</span> <span class="badge">~335 ккал</span></li>
-                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Баклажан запеч. 120г + помидоры 80г + кабачок 60г + листовой салат 50г + авокадо 40г + макадамия 12г + оливковое масло 8мл.</span> <span class="badge">~283 ккал</span></li>
+                    <li data-time="11:00">
+                        <div class="meal">
+                            <strong>11:00 Завтрак</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• <span class="grain-highlight">Овсянка 40г сухой = ~100г готовой</span></span> <span class="item-kcal">152 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Голубика 80г</span> <span class="item-kcal">46 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Миндаль 15г</span> <span class="item-kcal">87 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Семена чиа 8г</span> <span class="item-kcal">39 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~324 ккал</span>
+                    </li>
+                    <li data-time="17:00">
+                        <div class="meal">
+                            <strong>17:00 Обед</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• <span class="grain-highlight">Гречка 40г сухой = ~105г готовой</span></span> <span class="item-kcal">132 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Брокколи 120г (сырой, запечь 25 мин)</span> <span class="item-kcal">41 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Свекла 80г (сырая, запечь 40 мин)</span> <span class="item-kcal">34 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Перец болгарский 70г (сырой, запечь)</span> <span class="item-kcal">19 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливки 25г</span> <span class="item-kcal">34 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 10мл</span> <span class="item-kcal">88 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Базилик свежий</span> <span class="item-kcal">2 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~350 ккал</span>
+                    </li>
+                    <li data-time="22:00">
+                        <div class="meal">
+                            <strong>22:00 Ужин</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Баклажан 110г (сырой, запечь 30 мин)</span> <span class="item-kcal">28 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры 80г (сырые, запечь)</span> <span class="item-kcal">14 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Листовой салат 50г (свежий)</span> <span class="item-kcal">8 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Авокадо 50г (свежий)</span> <span class="item-kcal">80 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Кедровые орешки 8г</span> <span class="item-kcal">54 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Рисовые хлебцы 2 шт</span> <span class="item-kcal">70 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 8мл</span> <span class="item-kcal">71 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~325 ккал</span>
+                    </li>
                 </ul>
             </div>
 
             <div class="day" id="day-woman-2">
                 <h3>День 2 (~780 ккал)</h3>
                 <ul>
-                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Овсянка 35г на воде + помидоры черри запеч. 80г + шпинат свежий 50г + миндаль 12г + оливковое масло 6мл.</span> <span class="badge">~281 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Цветная капуста запеч. 150г + морковь 80г + помидоры 80г + оливки 25г + оливковое масло 10мл + петрушка.</span> <span class="badge">~211 ккал</span></li>
-                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Листовой салат 80г + огурец 80г + авокадо 60г + макадамия 8г + оливковое масло 7мл.</span> <span class="badge">~240 ккал</span></li>
+                    <li data-time="11:00">
+                        <div class="meal">
+                            <strong>11:00 Завтрак</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• <span class="grain-highlight">Овсянка 35г сухой = ~90г готовой</span></span> <span class="item-kcal">133 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры черри 80г (сырые, запечь 10 мин)</span> <span class="item-kcal">14 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Шпинат 50г (свежий)</span> <span class="item-kcal">12 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Кедровые орешки 8г</span> <span class="item-kcal">54 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 6мл</span> <span class="item-kcal">53 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~266 ккал</span>
+                    </li>
+                    <li data-time="17:00">
+                        <div class="meal">
+                            <strong>17:00 Обед</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Цветная капуста 140г (сырая, запечь 25 мин)</span> <span class="item-kcal">35 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Свекла 100г (сырая, запечь 40 мин)</span> <span class="item-kcal">43 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры 70г (добавить к готовым)</span> <span class="item-kcal">13 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливки 25г</span> <span class="item-kcal">34 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 10мл</span> <span class="item-kcal">88 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Петрушка свежая</span> <span class="item-kcal">3 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~216 ккал</span>
+                    </li>
+                    <li data-time="22:00">
+                        <div class="meal">
+                            <strong>22:00 Ужин</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Листовой салат 80г</span> <span class="item-kcal">12 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Огурец 80г</span> <span class="item-kcal">12 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Авокадо 60г</span> <span class="item-kcal">96 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Рисовые хлебцы 2 шт</span> <span class="item-kcal">70 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 7мл</span> <span class="item-kcal">62 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~252 ккал</span>
+                    </li>
                 </ul>
             </div>
 
             <div class="day" id="day-woman-3">
                 <h3>День 3 (~750 ккал)</h3>
                 <ul>
-                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Гречка 40г + шампиньоны запеч. 80г + лук 40г + миндаль 10г + оливковое масло 6мл.</span> <span class="badge">~277 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Баклажан запеч. 120г + кабачок 100г + перец болг. 80г + помидоры 80г + авокадо свежий 50г + оливковое масло 10мл + базилик.</span> <span class="badge">~252 ккал</span></li>
-                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Руккола 60г + огурец 60г + помидоры черри 50г + макадамия 10г + оливковое масло 7мл.</span> <span class="badge">~167 ккал</span></li>
+                    <li data-time="11:00">
+                        <div class="meal">
+                            <strong>11:00 Завтрак</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• <span class="grain-highlight">Гречка 40г сухой = ~105г готовой</span></span> <span class="item-kcal">132 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Шампиньоны 80г (сырые, запечь 20 мин)</span> <span class="item-kcal">18 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Лук репчатый 40г (сырой, запечь 20 мин)</span> <span class="item-kcal">16 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Кедровые орешки 10г</span> <span class="item-kcal">67 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 6мл</span> <span class="item-kcal">53 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~286 ккал</span>
+                    </li>
+                    <li data-time="17:00">
+                        <div class="meal">
+                            <strong>17:00 Обед</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Баклажан 110г (сырой, запечь 30 мин)</span> <span class="item-kcal">28 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Кабачок 80г (сырой, запечь 30 мин)</span> <span class="item-kcal">13 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Свекла 70г (сырая, запечь 40 мин)</span> <span class="item-kcal">30 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры 80г (сырые, запечь 30 мин)</span> <span class="item-kcal">14 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Авокадо 50г (свежий, добавить к готовым)</span> <span class="item-kcal">80 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 10мл</span> <span class="item-kcal">88 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Базилик свежий</span> <span class="item-kcal">2 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~255 ккал</span>
+                    </li>
+                    <li data-time="22:00">
+                        <div class="meal">
+                            <strong>22:00 Ужин</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Руккола 60г</span> <span class="item-kcal">15 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Огурец 60г</span> <span class="item-kcal">9 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры черри 50г</span> <span class="item-kcal">9 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Макадамия 8г</span> <span class="item-kcal">58 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Рисовые хлебцы 1 шт</span> <span class="item-kcal">35 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 7мл</span> <span class="item-kcal">62 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~188 ккал</span>
+                    </li>
                 </ul>
             </div>
 
             <div class="day" id="day-woman-4">
                 <h3>День 4 (повтор Дня 2) (~780 ккал)</h3>
                 <ul>
-                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Овсянка 35г на воде + помидоры черри запеч. 80г + шпинат свежий 50г + миндаль 12г + оливковое масло 6мл.</span> <span class="badge">~281 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Цветная капуста запеч. 150г + морковь 80г + помидоры 80г + оливки 25г + оливковое масло 10мл + петрушка.</span> <span class="badge">~211 ккал</span></li>
-                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Листовой салат 80г + огурец 80г + авокадо 60г + макадамия 8г + оливковое масло 7мл.</span> <span class="badge">~240 ккал</span></li>
+                    <li data-time="11:00">
+                        <div class="meal">
+                            <strong>11:00 Завтрак</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• <span class="grain-highlight">Овсянка 35г сухой = ~90г готовой</span></span> <span class="item-kcal">133 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры черри 80г (сырые, запечь 10 мин)</span> <span class="item-kcal">14 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Шпинат 50г (свежий)</span> <span class="item-kcal">12 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Кедровые орешки 8г</span> <span class="item-kcal">54 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 6мл</span> <span class="item-kcal">53 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~266 ккал</span>
+                    </li>
+                    <li data-time="17:00">
+                        <div class="meal">
+                            <strong>17:00 Обед</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Цветная капуста 140г (сырая, запечь 25 мин)</span> <span class="item-kcal">35 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Свекла 100г (сырая, запечь 40 мин)</span> <span class="item-kcal">43 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры 70г (добавить к готовым)</span> <span class="item-kcal">13 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливки 25г</span> <span class="item-kcal">34 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 10мл</span> <span class="item-kcal">88 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Петрушка свежая</span> <span class="item-kcal">3 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~216 ккал</span>
+                    </li>
+                    <li data-time="22:00">
+                        <div class="meal">
+                            <strong>22:00 Ужин</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Листовой салат 80г</span> <span class="item-kcal">12 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Огурец 80г</span> <span class="item-kcal">12 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Авокадо 60г</span> <span class="item-kcal">96 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Рисовые хлебцы 2 шт</span> <span class="item-kcal">70 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 7мл</span> <span class="item-kcal">62 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~252 ккал</span>
+                    </li>
                 </ul>
             </div>
 
             <div class="day" id="day-woman-5">
                 <h3>День 5 (повтор Дня 1) (~1040 ккал)</h3>
                 <ul>
-                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Овсянка 40г + голубика 80г + миндаль 15г + семена чиа 8г.</span> <span class="badge">~324 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Гречка 40г + брокколи запеч. 120г + кабачок 100г + перец болг. 80г + оливки 25г + оливковое масло 10мл + базилик.</span> <span class="badge">~335 ккал</span></li>
-                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Баклажан запеч. 120г + помидоры 80г + кабачок 60г + салат 50г + авокадо 40г + макадамия 12г + оливковое масло 8мл.</span> <span class="badge">~283 ккал</span></li>
+                    <li data-time="11:00">
+                        <div class="meal">
+                            <strong>11:00 Завтрак</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• <span class="grain-highlight">Овсянка 40г сухой = ~100г готовой</span></span> <span class="item-kcal">152 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Голубика 80г</span> <span class="item-kcal">46 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Миндаль 15г</span> <span class="item-kcal">87 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Семена чиа 8г</span> <span class="item-kcal">39 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~324 ккал</span>
+                    </li>
+                    <li data-time="17:00">
+                        <div class="meal">
+                            <strong>17:00 Обед</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• <span class="grain-highlight">Гречка 40г сухой = ~105г готовой</span></span> <span class="item-kcal">132 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Брокколи 120г (сырой, запечь 25 мин)</span> <span class="item-kcal">41 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Свекла 80г (сырая, запечь 40 мин)</span> <span class="item-kcal">34 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Перец болгарский 70г (сырой, запечь)</span> <span class="item-kcal">19 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливки 25г</span> <span class="item-kcal">34 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 10мл</span> <span class="item-kcal">88 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Базилик свежий</span> <span class="item-kcal">2 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~350 ккал</span>
+                    </li>
+                    <li data-time="22:00">
+                        <div class="meal">
+                            <strong>22:00 Ужин</strong>
+                            <div class="meal-items">
+                                <span class="meal-item"><span class="item-name">• Баклажан 110г (сырой, запечь 30 мин)</span> <span class="item-kcal">28 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Помидоры 80г (сырые, запечь)</span> <span class="item-kcal">14 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Листовой салат 50г (свежий)</span> <span class="item-kcal">8 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Авокадо 50г (свежий)</span> <span class="item-kcal">80 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Кедровые орешки 8г</span> <span class="item-kcal">54 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Рисовые хлебцы 2 шт</span> <span class="item-kcal">70 ккал</span></span>
+                                <span class="meal-item"><span class="item-name">• Оливковое масло 8мл</span> <span class="item-kcal">71 ккал</span></span>
+                            </div>
+                        </div>
+                        <span class="badge">~325 ккал</span>
+                    </li>
                 </ul>
             </div>
 
             <div class="day" id="day-woman-6">
                 <h3>День 6 — ВЫХОД (~1200 ккал)</h3>
                 <ul>
-                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Омлет из 2 яиц + помидоры черри 60г + шпинат 40г + перец болг. 50г запечь в духовке + миндаль 12г.</span> <span class="badge">~299 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Стейк форели 120г + гречка 40г + брокколи 100г + кабачок 80г запечь 180°C 20-25 мин + оливковое масло 8мл + лимон.</span> <span class="badge">~442 ккал</span></li>
-                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Чечевица красная 35г (сухая) + листовой салат 60г + огурец 60г + помидоры черри 50г + авокадо 50г + оливковое масло 8мл.</span> <span class="badge">~297 ккал</span></li>
+                    <li data-time="11:00">
+                        <div class="meal">
+                            <strong>11:00 Завтрак</strong>
+                            <div class="meal-items">
+                                <span class="meal-item">• Яйца 2 шт (омлет)</span>
+                                <span class="meal-item">• Помидоры черри 60г (запечь с овощами)</span>
+                                <span class="meal-item">• Шпинат 40г (запечь с овощами)</span>
+                                <span class="meal-item">• Перец болгарский 50г (запечь с овощами)</span>
+                                <span class="meal-item">• Миндаль 12г</span>
+                            </div>
+                        </div>
+                        <span class="badge">~299 ккал</span>
+                    </li>
+                    <li data-time="17:00">
+                        <div class="meal">
+                            <strong>17:00 Обед</strong>
+                            <div class="meal-items">
+                                <span class="meal-item">• Стейк форели 120г (сырой, запечь 20-25 мин 180°C)</span>
+                                <span class="meal-item">• <span class="grain-highlight">Гречка 40г сухой = ~105г готовой</span></span>
+                                <span class="meal-item">• Брокколи 100г (запечь с рыбой)</span>
+                                <span class="meal-item">• Кабачок 80г (запечь с рыбой)</span>
+                                <span class="meal-item">• Оливковое масло 8мл</span>
+                                <span class="meal-item">• Лимон для рыбы</span>
+                            </div>
+                        </div>
+                        <span class="badge">~442 ккал</span>
+                    </li>
+                    <li data-time="22:00">
+                        <div class="meal">
+                            <strong>22:00 Ужин</strong>
+                            <div class="meal-items">
+                                <span class="meal-item">• <span class="grain-highlight">Чечевица 35г сухой = ~90г готовой</span></span>
+                                <span class="meal-item">• Листовой салат 60г</span>
+                                <span class="meal-item">• Огурец 60г</span>
+                                <span class="meal-item">• Помидоры черри 50г</span>
+                                <span class="meal-item">• Авокадо 50г</span>
+                                <span class="meal-item">• Оливковое масло 8мл</span>
+                            </div>
+                        </div>
+                        <span class="badge">~297 ккал</span>
+                    </li>
                 </ul>
             </div>
 
             <div class="day" id="day-woman-7">
                 <h3>День 7 — ВЫХОД (~1400 ккал)</h3>
                 <ul>
-                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Творог безлактозный 120г + голубика/малина 80г + миндаль 15г + семена чиа 8г. (Можно обычный творог или йогурт)</span> <span class="badge">~317 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Бедро индейки без кости 150г + гречка 40г + баклажан 80г + перец болг. 60г + помидоры 60г запечь 180°C 35-40 мин + оливковое масло 8мл.</span> <span class="badge">~460 ккал</span></li>
-                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Сибас филе 120г запечь 15-20 мин + чечевица красная 40г с кокосовым молоком 80мл + шпинат 50г + помидоры черри 50г.</span> <span class="badge">~529 ккал</span></li>
+                    <li data-time="11:00">
+                        <div class="meal">
+                            <strong>11:00 Завтрак</strong>
+                            <div class="meal-items">
+                                <span class="meal-item">• Творог безлактозный 120г (можно обычный)</span>
+                                <span class="meal-item">• Голубика/малина 80г</span>
+                                <span class="meal-item">• Миндаль 15г</span>
+                                <span class="meal-item">• Семена чиа 8г</span>
+                            </div>
+                        </div>
+                        <span class="badge">~317 ккал</span>
+                    </li>
+                    <li data-time="17:00">
+                        <div class="meal">
+                            <strong>17:00 Обед</strong>
+                            <div class="meal-items">
+                                <span class="meal-item">• Бедро индейки 150г (без кости, сырое, запечь 35-40 мин 180°C)</span>
+                                <span class="meal-item">• <span class="grain-highlight">Гречка 40г сухой = ~105г готовой</span></span>
+                                <span class="meal-item">• Баклажан 80г (запечь с индейкой)</span>
+                                <span class="meal-item">• Перец болгарский 60г (запечь с индейкой)</span>
+                                <span class="meal-item">• Помидоры 60г (запечь с индейкой)</span>
+                                <span class="meal-item">• Оливковое масло 8мл</span>
+                            </div>
+                        </div>
+                        <span class="badge">~460 ккал</span>
+                    </li>
+                    <li data-time="22:00">
+                        <div class="meal">
+                            <strong>22:00 Ужин</strong>
+                            <div class="meal-items">
+                                <span class="meal-item">• Сибас филе 120г (запечь 15-20 мин 180°C)</span>
+                                <span class="meal-item">• <span class="grain-highlight">Чечевица 40г сухой = ~100г готовой с кокосовым молоком 80мл</span></span>
+                                <span class="meal-item">• Шпинат 50г</span>
+                                <span class="meal-item">• Помидоры черри 50г</span>
+                            </div>
+                        </div>
+                        <span class="badge">~529 ккал</span>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -309,6 +874,13 @@
         <!-- СПИСОК ПОКУПОК И ПРИГОТОВЛЕНИЕ -->
         <div id="shopping" class="menu-plan">
             <h2>Список покупок и инструкции по приготовлению</h2>
+            
+            <div style="background-color: #fff3cd; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #ffc107;">
+                <h3 style="margin-top: 0; color: #856404;">⚠️ ВАЖНО О ВЕСАХ</h3>
+                <p style="margin: 0;"><strong>Овощи:</strong> Все веса для СЫРЫХ продуктов (взвешивать ДО запекания).</p>
+                <p style="margin: 5px 0 0 0;"><strong>Крупы:</strong> В меню указаны ДВА веса - сухой (до варки) = готовый (после варки). Взвешивайте любой удобный!</p>
+                <p style="margin: 5px 0 0 0; font-size: 0.9em;">Например: "Гречка 50г сухой = ~130г готовой" — можете взвесить 50г сухой ДО варки или 130г уже готовой ПОСЛЕ варки.</p>
+            </div>
 
             <div class="shopping-section">
                 <h3>📝 Список покупок на 7 дней</h3>
@@ -449,6 +1021,8 @@
 
                 <h4>💡 Советы по приготовлению:</h4>
                 <ul>
+                    <li><strong>⚠️ Овощи:</strong> Все веса указаны для СЫРЫХ продуктов - взвешивайте до запекания!</li>
+                    <li><strong>⚠️ Крупы:</strong> Указаны два веса: сухой (до варки) = готовый (после варки). Можете взвешивать любой!</li>
                     <li>Овощи нарезать крупными кусками 2-3 см</li>
                     <li>Сбрызгивать маслом минимально перед запеканием</li>
                     <li>Основную часть масла добавлять в готовое блюдо</li>
