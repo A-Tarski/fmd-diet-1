@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>План Меню</title>
+    <title>FMD План Меню</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -14,14 +14,14 @@
             color: #333;
         }
         .container {
-            max-width: 950px; /* УВЕЛИЧЕНА ШИРИНА */
+            max-width: 950px;
             margin: auto;
             background: #fff;
             padding: 20px;
             border-radius: 8px;
             box-shadow: 0 0 10px rgba(0,0,0,0.1);
         }
-        h1, h2 {
+        h1, h2, h3 {
             text-align: center;
         }
         .button-container {
@@ -36,10 +36,13 @@
             border-radius: 5px;
             cursor: pointer;
             font-size: 16px;
-            margin: 0 10px;
+            margin: 5px;
         }
         .button:hover {
             background-color: #45a049;
+        }
+        .button.active {
+            background-color: #2e7d32;
         }
         .menu-plan {
             display: none;
@@ -70,10 +73,8 @@
             transition: background-color 0.3s ease;
         }
         .meal {
-            /* Убрал фиксированный padding-right, чтобы дать больше места тексту,
-               так как flexbox сам распределит пространство */
-            flex-grow: 1; /* Позволяет тексту занимать все доступное место */
-            margin-right: 15px; /* Отступ между текстом и бейджем */
+            flex-grow: 1;
+            margin-right: 15px;
         }
         .badge {
             background-color: #e0f2f1;
@@ -83,8 +84,7 @@
             font-size: 0.9em;
             font-weight: 600;
             white-space: nowrap;
-            transition: all 0.3s ease;
-            flex-shrink: 0; /* Гарантирует, что бейдж не сожмется */
+            flex-shrink: 0;
         }
         .notes {
             font-size: 0.9em;
@@ -93,8 +93,6 @@
             padding-top: 15px;
             margin-top: 20px;
         }
-        
-        /* -- СТИЛИ ДЛЯ ИНТЕРАКТИВНОСТИ -- */
         .current-day {
             border: 2px solid #2e7d32;
             border-radius: 8px;
@@ -112,151 +110,410 @@
             background-color: #e8f5e9;
             font-weight: 500;
         }
+        .shopping-section {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-radius: 8px;
+        }
+        .shopping-section h3 {
+            text-align: left;
+            color: #2e7d32;
+            margin-top: 20px;
+        }
+        .shopping-section ul {
+            list-style-type: disc;
+            padding-left: 30px;
+        }
+        .shopping-section li {
+            display: list-item;
+            margin-bottom: 8px;
+            padding: 0;
+        }
+        .cooking-instructions {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #ffc107;
+        }
+        .cooking-instructions h4 {
+            margin-top: 0;
+            color: #856404;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        table th, table td {
+            padding: 10px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        table th {
+            background-color: #4CAF50;
+            color: white;
+        }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <h1>План Меню</h1>
+        <h1>План FMD Диеты</h1>
 
         <div class="button-container">
-            <button class="button" onclick="showMenu('man')">Мужчина 90 кг</button>
-            <button class="button" onclick="showMenu('woman')">Женщина 63 кг</button>
+            <button class="button" onclick="showMenu('man')">Мужчина 87 кг</button>
+            <button class="button" onclick="showMenu('woman')">Женщина 62 кг</button>
+            <button class="button" onclick="showMenu('shopping')">Список покупок и приготовление</button>
         </div>
 
-        <div id="man" class="menu-plan">
-            <h2>ВЕРСИЯ A — МУЖЧИНА 90 кг</h2>
-            <p class="notes">(масло — extra virgin; если нельзя и его — замени 1:1 на масло авокадо или высокоолеиновое подсолнечное)</p>
+        <!-- МЕНЮ МУЖЧИНА -->
+        <div id="man" class="menu-plan active">
+            <h2>Мужчина 87 кг, 33 года</h2>
+            <p class="notes">Гречка максимум 1 раз в день. Масло - extra virgin оливковое. Вода 2-3 литра в день. Питание: завтрак 11:00-12:00, обед 17:00, ужин 22:00.</p>
 
             <div class="day" id="day-man-1">
-                <h3>День 1 (~1 100 ккал)</h3>
+                <h3>День 1 (~1180 ккал)</h3>
                 <ul>
-                    <li data-time="12:00"><span class="meal"><strong>T+6:00</strong> Овсянка на воде 120 г (готов.) + черника 120 г + оливковое 20 г + макадамия 15 г.</span> <span class="badge">~485 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>T+8:00</strong> Кабачок запеч. 300 г + брокколи запеч. 200 г + авокадо 100 г + оливковое 15 г.</span> <span class="badge">~425 ккал</span></li>
-                    <li data-time="23:00"><span class="meal"><strong>T+10:30</strong> Морковь запеч. 250 г + рисовые хлебцы 2 шт (~70 ккал) + оливковое 10 г.</span> <span class="badge">~260 ккал</span></li>
+                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Овсянка 50г (сухая) на воде + голубика 100г + миндаль 20г + семена чиа 10г.</span> <span class="badge">~412 ккал</span></li>
+                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Гречка 50г (сухая) + брокколи запеч. 150г + кабачок 120г + перец болг. 100г + оливки 30г + оливковое масло 12мл + базилик.</span> <span class="badge">~411 ккал</span></li>
+                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Баклажан запеч. 150г + помидоры 100г + кабачок 80г + листовой салат 60г + авокадо 50г + макадамия 15г + оливковое масло 10мл.</span> <span class="badge">~354 ккал</span></li>
                 </ul>
             </div>
 
             <div class="day" id="day-man-2">
-                <h3>День 2 (≈780 ккал)</h3>
+                <h3>День 2 (~880 ккал)</h3>
                 <ul>
-                    <li data-time="12:00"><span class="meal"><strong>T+6:00</strong> Овсянка 120 г + черника 80 г + оливковое 10 г.</span> <span class="badge">~250 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>T+8:00</strong> Брокколи 200 г + кабачок 250 г + оливковое 15 г.</span> <span class="badge">~235 ккал</span></li>
-                    <li data-time="23:00"><span class="meal"><strong>T+10:30</strong> Морковь 250 г + макадамия 10 г + оливковое 10 г + рисовый хлебец 1 шт.</span> <span class="badge">~295 ккал</span></li>
+                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Овсянка 45г на воде + помидоры черри запеч. 100г + шпинат свежий 60г + миндаль 15г + оливковое масло 8мл.</span> <span class="badge">~361 ккал</span></li>
+                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Цветная капуста запеч. 200г + морковь 100г + помидоры 100г + оливки 30г + оливковое масло 12мл + петрушка.</span> <span class="badge">~261 ккал</span></li>
+                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Листовой салат 100г + огурец 100г + авокадо 70г + макадамия 10г + оливковое масло 8мл.</span> <span class="badge">~285 ккал</span></li>
                 </ul>
             </div>
-            
+
             <div class="day" id="day-man-3">
-                <h3>День 3 (≈780 ккал)</h3>
+                <h3>День 3 (~850 ккал)</h3>
                 <ul>
-                    <li data-time="12:00"><span class="meal"><strong>T+6:00</strong> Гречка отварная 100 г + огурец 200 г (комн. t°) + авокадо 60 г + оливковое 5 г.</span> <span class="badge">~265 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>T+8:00</strong> Кабачок 300 г + морковь 200 г + оливковое 10 г.</span> <span class="badge">~220 ккал</span></li>
-                    <li data-time="23:00"><span class="meal"><strong>T+10:30</strong> Овсянка 120 г + печёное яблоко 120 г + оливковое 10 г + макадамия 10 г.</span> <span class="badge">~300 ккал</span></li>
+                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Гречка 50г + шампиньоны запеч. 100г + лук 50г + миндаль 12г + оливковое масло 8мл.</span> <span class="badge">~347 ккал</span></li>
+                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Баклажан запеч. 150г + кабачок 120г + перец болг. 100г + помидоры 100г + авокадо свежий 60г + оливковое масло 12мл + базилик.</span> <span class="badge">~306 ккал</span></li>
+                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Руккола 80г + огурец 80г + помидоры черри 60г + макадамия 12г + оливковое масло 8мл.</span> <span class="badge">~200 ккал</span></li>
                 </ul>
             </div>
 
             <div class="day" id="day-man-4">
-                <h3>День 4 (≈790 ккал)</h3>
+                <h3>День 4 (повтор Дня 2) (~880 ккал)</h3>
                 <ul>
-                    <li data-time="12:00"><span class="meal"><strong>T+6:00</strong> Брокколи 200 г + кабачок 250 г + оливковое 10 г.</span> <span class="badge">~190 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>T+8:00</strong> Овсянка 120 г + черника 80 г + авокадо 50 г + оливковое 5 г.</span> <span class="badge">~290 ккал</span></li>
-                    <li data-time="23:00"><span class="meal"><strong>T+10:30</strong> Кабачок 220 г + рисовые хлебцы 2 шт + макадамия 10 г + оливковое 10 г.</span> <span class="badge">~310 ккал</span></li>
+                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Овсянка 45г на воде + помидоры черри запеч. 100г + шпинат свежий 60г + миндаль 15г + оливковое масло 8мл.</span> <span class="badge">~361 ккал</span></li>
+                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Цветная капуста запеч. 200г + морковь 100г + помидоры 100г + оливки 30г + оливковое масло 12мл + петрушка.</span> <span class="badge">~261 ккал</span></li>
+                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Листовой салат 100г + огурец 100г + авокадо 70г + макадамия 10г + оливковое масло 8мл.</span> <span class="badge">~285 ккал</span></li>
                 </ul>
             </div>
 
             <div class="day" id="day-man-5">
-                <h3>День 5 (≈780–800 ккал)</h3>
+                <h3>День 5 (повтор Дня 1) (~1180 ккал)</h3>
                 <ul>
-                    <li data-time="12:00"><span class="meal"><strong>T+6:00</strong> Кабачок 300 г + брокколи 150 г + оливковое 10 г.</span> <span class="badge">~195 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>T+8:00</strong> Овсянка 120 г + печёное яблоко 120 г + макадамия 10 г.</span> <span class="badge">~250 ккал</span></li>
-                    <li data-time="23:00"><span class="meal"><strong>T+10:30</strong> Морковь 250 г + огурец 200 г + авокадо 60 г + оливковое 10 г.</span> <span class="badge">~340 ккал</span></li>
+                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Овсянка 50г + голубика 100г + миндаль 20г + семена чиа 10г.</span> <span class="badge">~412 ккал</span></li>
+                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Гречка 50г + брокколи запеч. 150г + кабачок 120г + перец болг. 100г + оливки 30г + оливковое масло 12мл + базилик.</span> <span class="badge">~411 ккал</span></li>
+                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Баклажан запеч. 150г + помидоры 100г + кабачок 80г + салат 60г + авокадо 50г + макадамия 15г + оливковое масло 10мл.</span> <span class="badge">~354 ккал</span></li>
                 </ul>
             </div>
 
             <div class="day" id="day-man-6">
-                <h3>День 6 — выход</h3>
+                <h3>День 6 — ВЫХОД (~1400 ккал)</h3>
                 <ul>
-                    <li data-time="12:00"><span class="meal"><strong>T+7:00</strong> Индейка/курица 150 г (тёплая, свежая) + кабачок 250 г + оливковое 10 г.</span> <span class="badge">~420 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>T+10:00</strong> Гречка 120 г + морковь 220 г + оливковое 10 г.</span> <span class="badge">~330 ккал</span></li>
-                    <li data-time="23:00"><span class="meal"><strong>T+12:30</strong> Руккола/салат 80 г + моцарелла/страчателла 70 г + рисовый хлебец 1–2 шт + оливковое 5–10 г.</span> <span class="badge">~320 ккал</span></li>
+                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Омлет из 3 яиц + помидоры черри 80г + шпинат 50г + перец болг. 60г запечь в духовке + миндаль 15г.</span> <span class="badge">~415 ккал</span></li>
+                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Стейк форели 150г + гречка 50г + брокколи 120г + кабачок 100г запечь 180°C 20-25 мин + оливковое масло 10мл + лимон.</span> <span class="badge">~548 ккал</span></li>
+                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Чечевица красная 40г (сухая) + листовой салат 80г + огурец 80г + помидоры черри 60г + авокадо 60г + оливковое масло 10мл.</span> <span class="badge">~355 ккал</span></li>
                 </ul>
             </div>
 
             <div class="day" id="day-man-7">
-                <h3>День 7 — выход</h3>
+                <h3>День 7 — ВЫХОД (~1600 ккал)</h3>
                 <ul>
-                     <li data-time="12:00"><span class="meal"><strong>T+7:00</strong> Яйца 2 шт или моцарелла 90 г + огурец/руккола 40–60 г + оливковое 10 г.</span> <span class="badge">~350 ккал</span></li>
-                     <li data-time="17:00"><span class="meal"><strong>T+10:00</strong> Белая рыба (дорадо/хек) 180–200 г + гречка 120 г + брокколи 150 г + оливковое 10 г.</span> <span class="badge">~540 ккал</span></li>
-                     <li data-time="23:00"><span class="meal"><strong>T+13:00</strong> Овсянка 150 г + черника 80 г + макадамия 10 г.</span> <span class="badge">~250 ккал</span></li>
+                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Творог безлактозный 150г + голубика/малина 100г + миндаль 20г + семена чиа 10г. (Можно обычный творог или йогурт)</span> <span class="badge">~403 ккал</span></li>
+                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Бедро индейки без кости 180г + гречка 50г + баклажан 100г + перец болг. 80г + помидоры 80г запечь 180°C 35-40 мин + оливковое масло 10мл.</span> <span class="badge">~566 ккал</span></li>
+                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Сибас филе 150г запечь 15-20 мин + чечевица красная 50г с кокосовым молоком 100мл + шпинат 60г + помидоры черри 60г.</span> <span class="badge">~654 ккал</span></li>
                 </ul>
             </div>
         </div>
 
+        <!-- МЕНЮ ЖЕНЩИНА -->
         <div id="woman" class="menu-plan">
-            <h2>Женщина 63 кг — FMD «овощная»</h2>
-            <p class="notes">Если оливковое масло нельзя: замени 1:1 на масло авокадо или высокоолеиновое подсолнечное. Все каши — на воде, без сахара. Соль — щепотка по вкусу.</p>
+            <h2>Женщина 62 кг, 32 года</h2>
+            <p class="notes">Гречка максимум 1 раз в день. Масло - extra virgin оливковое. Вода 2-3 литра в день. Питание: завтрак 11:00-12:00, обед 17:00, ужин 22:00.</p>
 
             <div class="day" id="day-woman-1">
-                <h3>День 1 (цель ~970–980 ккал)</h3>
+                <h3>День 1 (~1040 ккал)</h3>
                 <ul>
-                    <li data-time="12:00"><span class="meal"><strong>T+6:00</strong> Овсянка, готовая 120 г + черника 100 г + оливковое масло 15 г + макадамия 10 г.</span><span class="badge">~415 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>T+8:00</strong> Кабачок запечённый 300 г + брокколи запечённая 150 г + авокадо 80 г + оливковое масло 15 г.</span><span class="badge">~385 ккал</span></li>
-                    <li data-time="23:00"><span class="meal"><strong>T+10:30</strong> Морковь запечённая 250 г + рисовые хлебцы 2 шт (~35 ккал/шт) + оливковое масло 10 г.</span><span class="badge">~260 ккал</span></li>
+                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Овсянка 40г (сухая) на воде + голубика 80г + миндаль 15г + семена чиа 8г.</span> <span class="badge">~324 ккал</span></li>
+                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Гречка 40г + брокколи запеч. 120г + кабачок 100г + перец болг. 80г + оливки 25г + оливковое масло 10мл + базилик.</span> <span class="badge">~335 ккал</span></li>
+                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Баклажан запеч. 120г + помидоры 80г + кабачок 60г + листовой салат 50г + авокадо 40г + макадамия 12г + оливковое масло 8мл.</span> <span class="badge">~283 ккал</span></li>
                 </ul>
             </div>
 
             <div class="day" id="day-woman-2">
-                <h3>День 2 (цель ~650–680 ккал)</h3>
+                <h3>День 2 (~780 ккал)</h3>
                 <ul>
-                    <li data-time="12:00"><span class="meal"><strong>T+6:00</strong> Овсянка, готовая 100 г + черника 60 г + оливковое масло 10 г.</span><span class="badge">~220 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>T+8:00</strong> Кабачок 250 г + брокколи 150 г + авокадо 50 г + оливковое масло 10 г.</span><span class="badge">~270 ккал</span></li>
-                    <li data-time="23:00"><span class="meal"><strong>T+10:30</strong> Морковь 220 г + макадамия 10 г + оливковое масло 5 г.</span><span class="badge">~210 ккал</span></li>
+                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Овсянка 35г на воде + помидоры черри запеч. 80г + шпинат свежий 50г + миндаль 12г + оливковое масло 6мл.</span> <span class="badge">~281 ккал</span></li>
+                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Цветная капуста запеч. 150г + морковь 80г + помидоры 80г + оливки 25г + оливковое масло 10мл + петрушка.</span> <span class="badge">~211 ккал</span></li>
+                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Листовой салат 80г + огурец 80г + авокадо 60г + макадамия 8г + оливковое масло 7мл.</span> <span class="badge">~240 ккал</span></li>
                 </ul>
             </div>
-            
+
             <div class="day" id="day-woman-3">
-                <h3>День 3 (цель ~650–680 ккал)</h3>
+                <h3>День 3 (~750 ккал)</h3>
                 <ul>
-                    <li data-time="12:00"><span class="meal"><strong>T+6:00</strong> Гречка, готовая 80 г + огурец 200 г (комнатной t°) + авокадо 50 г + оливковое масло 5 г.</span><span class="badge">~215 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>T+8:00</strong> Кабачок 300 г + морковь 200 г + оливковое масло 10 г.</span><span class="badge">~220 ккал</span></li>
-                    <li data-time="23:00"><span class="meal"><strong>T+10:30</strong> Овсянка 100 г + яблоко печёное 120 г + оливковое масло 5 г + макадамия 6 г.</span><span class="badge">~250 ккал</span></li>
+                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Гречка 40г + шампиньоны запеч. 80г + лук 40г + миндаль 10г + оливковое масло 6мл.</span> <span class="badge">~277 ккал</span></li>
+                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Баклажан запеч. 120г + кабачок 100г + перец болг. 80г + помидоры 80г + авокадо свежий 50г + оливковое масло 10мл + базилик.</span> <span class="badge">~252 ккал</span></li>
+                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Руккола 60г + огурец 60г + помидоры черри 50г + макадамия 10г + оливковое масло 7мл.</span> <span class="badge">~167 ккал</span></li>
                 </ul>
             </div>
 
             <div class="day" id="day-woman-4">
-                <h3>День 4 (цель ~650–680 ккал)</h3>
+                <h3>День 4 (повтор Дня 2) (~780 ккал)</h3>
                 <ul>
-                    <li data-time="12:00"><span class="meal"><strong>T+6:00</strong> Брокколи 150 г + кабачок 220 г + оливковое масло 10 г.</span><span class="badge">~175 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>T+8:00</strong> Овсянка 100 г + черника 60 г + авокадо 40 г + оливковое масло 5 г.</span><span class="badge">~255 ккал</span></li>
-                    <li data-time="23:00"><span class="meal"><strong>T+10:30</strong> Кабачок 220 г + рисовые хлебцы 2 шт + макадамия 8 г + оливковое масло 10 г.</span><span class="badge">~280 ккал</span></li>
+                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Овсянка 35г на воде + помидоры черри запеч. 80г + шпинат свежий 50г + миндаль 12г + оливковое масло 6мл.</span> <span class="badge">~281 ккал</span></li>
+                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Цветная капуста запеч. 150г + морковь 80г + помидоры 80г + оливки 25г + оливковое масло 10мл + петрушка.</span> <span class="badge">~211 ккал</span></li>
+                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Листовой салат 80г + огурец 80г + авокадо 60г + макадамия 8г + оливковое масло 7мл.</span> <span class="badge">~240 ккал</span></li>
                 </ul>
             </div>
 
             <div class="day" id="day-woman-5">
-                <h3>День 5 (цель ~650–680 ккал)</h3>
+                <h3>День 5 (повтор Дня 1) (~1040 ккал)</h3>
                 <ul>
-                    <li data-time="12:00"><span class="meal"><strong>T+6:00</strong> Кабачок 250 г + брокколи 120 г + оливковое масло 10 г.</span><span class="badge">~170 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>T+8:00</strong> Овсянка 100 г + яблоко печёное 120 г + макадамия 8 г + оливковое масло 5 г.</span><span class="badge">~270 ккал</span></li>
-                    <li data-time="23:00"><span class="meal"><strong>T+10:30</strong> Морковь 220 г + огурец 200 г + авокадо 50 г + оливковое масло 5 г.</span><span class="badge">~265 ккал</span></li>
+                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Овсянка 40г + голубика 80г + миндаль 15г + семена чиа 8г.</span> <span class="badge">~324 ккал</span></li>
+                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Гречка 40г + брокколи запеч. 120г + кабачок 100г + перец болг. 80г + оливки 25г + оливковое масло 10мл + базилик.</span> <span class="badge">~335 ккал</span></li>
+                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Баклажан запеч. 120г + помидоры 80г + кабачок 60г + салат 50г + авокадо 40г + макадамия 12г + оливковое масло 8мл.</span> <span class="badge">~283 ккал</span></li>
                 </ul>
             </div>
 
-             <div class="day" id="day-woman-6">
-                <h3>День 6 — выход</h3>
+            <div class="day" id="day-woman-6">
+                <h3>День 6 — ВЫХОД (~1200 ккал)</h3>
                 <ul>
-                    <li data-time="12:00"><span class="meal"><strong>T+7:00</strong> — индейка/курица 120–130 г + кабачок 250 г + оливковое масло 10 г.</span><span class="badge">~370 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>T+10:00</strong> — гречка 100–120 г + морковь 200–220 г + оливковое масло 10 г.</span><span class="badge">~310 ккал</span></li>
-                    <li data-time="23:00"><span class="meal"><strong>T+12:30</strong> — салат/руккола 80 г + моцарелла/страчателла 60–70 г + рисовый хлебец 1 шт + оливковое 5–10 г.</span><span class="badge">~280 ккал</span></li>
+                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Омлет из 2 яиц + помидоры черри 60г + шпинат 40г + перец болг. 50г запечь в духовке + миндаль 12г.</span> <span class="badge">~299 ккал</span></li>
+                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Стейк форели 120г + гречка 40г + брокколи 100г + кабачок 80г запечь 180°C 20-25 мин + оливковое масло 8мл + лимон.</span> <span class="badge">~442 ккал</span></li>
+                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Чечевица красная 35г (сухая) + листовой салат 60г + огурец 60г + помидоры черри 50г + авокадо 50г + оливковое масло 8мл.</span> <span class="badge">~297 ккал</span></li>
                 </ul>
             </div>
 
             <div class="day" id="day-woman-7">
-                <h3>День 7 — выход</h3>
+                <h3>День 7 — ВЫХОД (~1400 ккал)</h3>
                 <ul>
-                    <li data-time="12:00"><span class="meal"><strong>T+7:00</strong> — яйца 2 шт или моцарелла 80–90 г + зелень/огурец 40–60 г + оливковое 10 г.</span><span class="badge">~340 ккал</span></li>
-                    <li data-time="17:00"><span class="meal"><strong>T+10:00</strong> — белая рыба (дорадо/хек) 150–180 г + гречка 100–120 г + брокколи 150 г + оливковое 10 г.</span><span class="badge">~480 ккал</span></li>
-                    <li data-time="23:00"><span class="meal"><strong>T+13:00</strong> — овсянка 150 г + черника 80 г + макадамия 10 г.</span><span class="badge">~250 ккал</span></li>
+                    <li data-time="11:00"><span class="meal"><strong>11:00 Завтрак</strong> — Творог безлактозный 120г + голубика/малина 80г + миндаль 15г + семена чиа 8г. (Можно обычный творог или йогурт)</span> <span class="badge">~317 ккал</span></li>
+                    <li data-time="17:00"><span class="meal"><strong>17:00 Обед</strong> — Бедро индейки без кости 150г + гречка 40г + баклажан 80г + перец болг. 60г + помидоры 60г запечь 180°C 35-40 мин + оливковое масло 8мл.</span> <span class="badge">~460 ккал</span></li>
+                    <li data-time="22:00"><span class="meal"><strong>22:00 Ужин</strong> — Сибас филе 120г запечь 15-20 мин + чечевица красная 40г с кокосовым молоком 80мл + шпинат 50г + помидоры черри 50г.</span> <span class="badge">~529 ккал</span></li>
                 </ul>
+            </div>
+        </div>
+
+        <!-- СПИСОК ПОКУПОК И ПРИГОТОВЛЕНИЕ -->
+        <div id="shopping" class="menu-plan">
+            <h2>Список покупок и инструкции по приготовлению</h2>
+
+            <div class="shopping-section">
+                <h3>📝 Список покупок на 7 дней</h3>
+                
+                <h4>Крупы (безглютеновые):</h4>
+                <p><strong>Для мужчины:</strong></p>
+                <ul>
+                    <li>Гречка - 300 г</li>
+                    <li>Овсянка безглютеновая - 250 г</li>
+                    <li>Чечевица красная - 90 г</li>
+                </ul>
+                <p><strong>Для женщины:</strong></p>
+                <ul>
+                    <li>Гречка - 240 г</li>
+                    <li>Овсянка безглютеновая - 190 г</li>
+                    <li>Чечевица красная - 75 г</li>
+                </ul>
+
+                <h4>Белковые продукты (дни 6-7):</h4>
+                <ul>
+                    <li>Яйца - 10 шт</li>
+                    <li>Стейк форели - 500 г</li>
+                    <li>Сибас (филе) - 500 г</li>
+                    <li>Бедро индейки без кости - 600 г</li>
+                    <li>Творог безлактозный 5% - 500 г (или обычный творог/йогурт/моцарелла/страчателла)</li>
+                    <li>Кокосовое молоко - 400 мл</li>
+                </ul>
+
+                <h4>Овощи для запекания:</h4>
+                <ul>
+                    <li>Брокколи - 800 г</li>
+                    <li>Цветная капуста - 800 г</li>
+                    <li>Кабачки - 1.5 кг</li>
+                    <li>Баклажаны - 1 кг</li>
+                    <li>Болгарский перец - 600 г</li>
+                    <li>Морковь - 500 г</li>
+                    <li>Шампиньоны - 500 г</li>
+                    <li>Лук репчатый - 250 г</li>
+                </ul>
+
+                <h4>Свежие овощи:</h4>
+                <ul>
+                    <li>Помидоры/черри - 1.5 кг</li>
+                    <li>Огурцы - 800 г</li>
+                    <li>Листовой салат/руккола/шпинат - 800 г</li>
+                    <li>Авокадо - 10-12 шт</li>
+                </ul>
+
+                <h4>Орехи, семена, ягоды:</h4>
+                <ul>
+                    <li>Миндаль - 200 г</li>
+                    <li>Макадамия - 150 г</li>
+                    <li>Семена чиа - 60 г</li>
+                    <li><strong>Голубика свежая - 500 г</strong> (или малина/клубника)</li>
+                </ul>
+
+                <h4>Другое:</h4>
+                <ul>
+                    <li>Оливковое масло extra virgin - 500 мл</li>
+                    <li>Оливки - 200 г</li>
+                    <li>Зелень: петрушка, базилик</li>
+                    <li>Лимоны - 4-5 шт</li>
+                </ul>
+            </div>
+
+            <div class="cooking-instructions">
+                <h3>👨‍🍳 Инструкции по приготовлению</h3>
+
+                <h4>🍚 Как варить гречку:</h4>
+                <ol>
+                    <li>Промыть гречку холодной водой</li>
+                    <li>Пропорция: 1 часть гречки на 2 части воды</li>
+                    <li>Довести до кипения на сильном огне</li>
+                    <li>Убавить до минимума, накрыть крышкой</li>
+                    <li>Варить 15 минут, не открывая крышку</li>
+                    <li>Выключить огонь, оставить на 5 минут</li>
+                </ol>
+
+                <h4>🥣 Как варить овсянку:</h4>
+                <p><strong>Вариант 1 (быстрый):</strong></p>
+                <ul>
+                    <li>Залить овсянку кипятком 1:2</li>
+                    <li>Накрыть крышкой, оставить на 10 минут</li>
+                </ul>
+                <p><strong>Вариант 2 (классический):</strong></p>
+                <ul>
+                    <li>Овсянку залить водой 1:2</li>
+                    <li>Довести до кипения, варить 5 минут помешивая</li>
+                </ul>
+
+                <h4>🫘 Как варить чечевицу:</h4>
+                <ol>
+                    <li>Чечевицу промыть холодной водой</li>
+                    <li>Пропорция: 1 часть чечевицы на 2 части воды</li>
+                    <li>Довести до кипения, убавить огонь</li>
+                    <li>Варить 15-20 минут до мягкости</li>
+                </ol>
+
+                <h4>🥥 Чечевица с кокосовым молоком:</h4>
+                <ol>
+                    <li>Чечевицу отварить в воде 10 минут</li>
+                    <li>Добавить кокосовое молоко</li>
+                    <li>Тушить еще 5-7 минут до готовности</li>
+                    <li>Можно добавить специи (карри, куркума)</li>
+                </ol>
+
+                <h4>🔥 Температуры и время запекания (180°C):</h4>
+                <table>
+                    <tr>
+                        <th>Время</th>
+                        <th>Продукты</th>
+                    </tr>
+                    <tr>
+                        <td>10-15 минут</td>
+                        <td>Помидоры черри, омлет (в форме)</td>
+                    </tr>
+                    <tr>
+                        <td>15-20 минут</td>
+                        <td>Рыба (сибас, форель стейки)</td>
+                    </tr>
+                    <tr>
+                        <td>20 минут</td>
+                        <td>Грибы с луком</td>
+                    </tr>
+                    <tr>
+                        <td>25 минут</td>
+                        <td>Брокколи, цветная капуста, морковь</td>
+                    </tr>
+                    <tr>
+                        <td>30 минут</td>
+                        <td>Баклажаны, кабачки, перец, рагу</td>
+                    </tr>
+                    <tr>
+                        <td>35-40 минут</td>
+                        <td>Бедро индейки</td>
+                    </tr>
+                </table>
+
+                <h4>💡 Советы по приготовлению:</h4>
+                <ul>
+                    <li>Овощи нарезать крупными кусками 2-3 см</li>
+                    <li>Сбрызгивать маслом минимально перед запеканием</li>
+                    <li>Основную часть масла добавлять в готовое блюдо</li>
+                    <li>Использовать пергамент - легче мыть</li>
+                    <li>Можно готовить овощи сразу на 2 дня</li>
+                </ul>
+
+                <h4>⏰ Утренняя рутина (экономия времени):</h4>
+                <p><strong>Если завтрак с овсянкой:</strong></p>
+                <ol>
+                    <li>Поставить вариться овсянку (5 мин) или запарить кипятком</li>
+                    <li>Нарезать овощи для обеда</li>
+                    <li>Овощи в духовку (20-30 мин)</li>
+                    <li>Собрать завтрак</li>
+                </ol>
+                <p><strong>Если завтрак с гречкой:</strong></p>
+                <ol>
+                    <li>Поставить вариться гречку (15 мин)</li>
+                    <li>Грибы с луком в духовку (20 мин)</li>
+                    <li>Пока готовится - нарезать овощи для обеда и запечь их</li>
+                    <li>Собрать завтрак</li>
+                </ol>
+            </div>
+
+            <div class="shopping-section">
+                <h3>📋 Режим дня</h3>
+                
+                <h4>График питания:</h4>
+                <ul>
+                    <li><strong>Завтрак:</strong> 11:00-12:00</li>
+                    <li><strong>Обед:</strong> 17:00</li>
+                    <li><strong>Ужин:</strong> 22:00</li>
+                </ul>
+
+                <h4>Обязательно:</h4>
+                <ul>
+                    <li><strong>Вода:</strong> 2-3 литра в день</li>
+                    <li><strong>Травяной чай:</strong> мята, ромашка - без ограничений</li>
+                    <li><strong>Соль:</strong> минимум (гималайская или морская)</li>
+                    <li><strong>Активность:</strong> легкие прогулки, йога, растяжка</li>
+                    <li><strong>Избегать:</strong> интенсивные тренировки</li>
+                </ul>
+
+                <h4>Выход из диеты:</h4>
+                <p><strong>День 6</strong> - первый день выхода:</p>
+                <ul>
+                    <li>Калории повышаются до 1200-1400 ккал</li>
+                    <li>Добавляется белок: яйца, рыба, чечевица</li>
+                    <li>Порции круп остаются умеренными</li>
+                </ul>
+                <p><strong>День 7</strong> - полный выход:</p>
+                <ul>
+                    <li>Калории 1400-1600 ккал</li>
+                    <li>Полноценный белок: индейка, рыба, творог</li>
+                    <li>Возвращаются привычные порции</li>
+                    <li>Можно добавить моцареллу, страчателлу, йогурт</li>
+                </ul>
+                <p><strong>С 8-го дня:</strong></p>
+                <ul>
+                    <li>Возвращайтесь к обычному рациону</li>
+                    <li>Продолжайте пить 2-3 литра воды</li>
+                    <li>Постепенно добавляйте другие продукты</li>
+                </ul>
+
+                <p style="color: #d32f2f; font-weight: bold; margin-top: 20px;">⚠️ ВАЖНО: Консультация врача обязательна перед началом диеты!</p>
             </div>
         </div>
     </div>
@@ -264,18 +521,23 @@
     <script>
         function showMenu(menuId) {
             const menus = document.getElementsByClassName("menu-plan");
+            const buttons = document.getElementsByClassName("button");
+            
             for (let i = 0; i < menus.length; i++) {
-                menus[i].style.display = "none";
+                menus[i].classList.remove("active");
             }
-            document.getElementById(menuId).style.display = "block";
+            for (let i = 0; i < buttons.length; i++) {
+                buttons[i].classList.remove("active");
+            }
+            
+            document.getElementById(menuId).classList.add("active");
+            event.target.classList.add("active");
         }
-        
-        document.getElementById('man').style.display = 'block';
 
         window.addEventListener('DOMContentLoaded', () => {
-            const startDate = new Date('2025-08-27T00:00:00');
+            // Установите здесь дату начала диеты
+            const startDate = new Date('2025-10-09T00:00:00');
             const today = new Date();
-            // Для теста: const today = new Date('2025-08-27T18:47:00');
 
             const diffTime = today - startDate;
             const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
